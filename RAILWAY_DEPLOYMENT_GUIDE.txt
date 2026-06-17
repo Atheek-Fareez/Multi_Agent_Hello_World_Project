@@ -1,0 +1,80 @@
+Railway Deployment Guide for Multi-Agent Hello World
+
+This guide is written for a Grade 10 student. It explains how to host the app on Railway.
+
+1. Prepare your project
+   - Make sure the folder has these files:
+     - main.py
+     - streamlit_app.py
+     - requirements.txt
+     - agents/ (folder with agent code)
+     - .env (optional for local testing)
+   - The app uses Python and Streamlit.
+   - Railway will install the packages from requirements.txt.
+
+2. Sign up for Railway
+   - Go to https://railway.app
+   - Create a free account using email or GitHub.
+
+3. Create a new project on Railway
+   - Click "New Project".
+   - Choose "Deploy from GitHub" if you have this repo on GitHub.
+   - Or choose "Start from Scratch" and then connect your GitHub repository.
+   - Select the repository with this project.
+
+4. Choose the Python service
+   - Railway should detect Python automatically because you have requirements.txt.
+   - If asked, choose Python as the language.
+
+5. Set the start command
+   - Railway needs to know how to run the app.
+   - Use this command in Railway as the start command:
+     streamlit run streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.enableCORS false --server.headless true
+
+6. Add the GROQ API key as an environment variable
+   - In Railway, open the project settings or the service settings.
+   - Find the environment variables section.
+   - Add a new variable:
+     - Key: GROQ_API_KEY
+     - Value: your Groq API key
+   - Do not share this key with anyone.
+
+7. Add any other settings if needed
+   - If your app uses other secret keys, add them here too.
+   - Example: if there is a different API key in your code, add it.
+
+8. Deploy the app
+   - Click the deploy button or let Railway auto-deploy.
+   - Wait until the build finishes.
+   - If there are errors, read the log messages in Railway.
+
+9. Check the logs
+   - If the app fails, open the Logs tab.
+   - Look for errors that say things like:
+     - "Module not found"
+     - "GROQ_API_KEY"
+     - "port"
+   - Fix the problem in your code or settings and redeploy.
+
+10. Open your hosted app
+   - After deployment, Railway gives you a URL.
+   - Click the URL to open your Streamlit app in the browser.
+   - The app should show the chat interface.
+
+11. Test the app
+   - Type a question in the chat box.
+   - The app should run the multi-agent pipeline and show the answer.
+
+12. If you want local testing first
+   - Install the project requirements locally:
+     pip install -r requirements.txt
+   - Create a .env file with:
+     GROQ_API_KEY=your_key_here
+   - Run locally:
+     streamlit run streamlit_app.py
+
+Important tips
+- Railway uses the file requirements.txt to install packages.
+- The start command must use $PORT so Railway can open the app.
+- Keep GROQ_API_KEY secret.
+- If your app still does not run, check that streamlit_app.py is the correct front-end file.
